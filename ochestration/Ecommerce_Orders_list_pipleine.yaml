@@ -1,0 +1,36 @@
+resources:
+  jobs:
+    Ecommerce_pipeline:
+      name: Ecommerce_pipeline
+      tasks:
+        - task_key: 01_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/mohita4a4@gmail.com/Ecommerece_Orders_List/01_bronze/01_bronze_ingestion
+            source: WORKSPACE
+        - task_key: 02_Cleaning
+          depends_on:
+            - task_key: 01_ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/mohita4a4@gmail.com/Ecommerece_Orders_List/02_silver/01_nb_silver
+            source: WORKSPACE
+        - task_key: 03_dim_fact_tables
+          depends_on:
+            - task_key: 02_Cleaning
+          notebook_task:
+            notebook_path: /Workspace/Users/mohita4a4@gmail.com/Ecommerece_Orders_List/03_gold/01_nb_gold
+            source: WORKSPACE
+        - task_key: 04_business_metrics
+          depends_on:
+            - task_key: 03_dim_fact_tables
+          notebook_task:
+            notebook_path: /Workspace/Users/mohita4a4@gmail.com/Ecommerece_Orders_List/03_gold/02_nb_kpi
+            source: WORKSPACE
+        - task_key: 05_datacube
+          depends_on:
+            - task_key: 03_dim_fact_tables
+          notebook_task:
+            notebook_path: /Workspace/Users/mohita4a4@gmail.com/Ecommerece_Orders_List/03_gold/03_nb_data_cube
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
